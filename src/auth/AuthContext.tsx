@@ -1,38 +1,55 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import { useNavigate } from "react-router";
 import { setUnauthorizedHandler } from "../api/client";
 import * as api from "../api/endpoints";
 import type { User } from "../api/types";
 import { SESSION_KEY, clearSession, getToken, loadSession, saveSession } from "./session";
 
+/** Why the last session ended; the login page shows `message`. */
+export interface SessionEnd {
+  manual: boolean; // the user logged out (here or in another tab)
+  message: string | null;
+}
+
 interface AuthValue {
   user: User | null;
+  sessionEnd: SessionEnd | null;
   login: (username: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthValue | null>(null);
 
-/** Message shown on the login page, passed through router state. */
+/** Router state for /login: the page to return to after logging in. */
 export interface LoginPageState {
-  message?: string;
   from?: string;
 }
 
+/*
+ * Setting `user` to null is all it takes to end a session: <RequireAuth> then
+ * redirects to /login. Nothing here navigates itself, so there is only one redirect
+ * and the reason (`sessionEnd`) cannot get lost between two competing navigations.
+ */
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const navigate = useNavigate();
   const [user, setUser] = useState<User | null>(() => loadSession()?.user ?? null);
+  const [sessionEnd, setSessionEnd] = useState<SessionEnd | null>(null);
+
+  const endSession = useCallback((end: SessionEnd) => {
+    clearSession();
+    setSessionEnd(end);
+    setUser(null);
+  }, []);
 
   // Any 401 from the API (token expired, revoked, account deactivated) ends the session.
   useEffect(() => {
-    setUnauthorizedHandler((error) => {
-      setUser(null);
-      const message =
-        error.code === "account_disabled" ? error.message : "Your session has expired. Please log in again.";
-      navigate("/login", { replace: true, state: { message } satisfies LoginPageState });
-    });
+    setUnauthorizedHandler((error) =>
+      endSession({
+        manual: false,
+        message:
+          error.code === "account_disabled" ? error.message : "Your session has expired. Please log in again.",
+      }),
+    );
     return () => setUnauthorizedHandler(null);
-  }, [navigate]);
+  }, [endSession]);
 
   // On app load, re-read the user so a role change made by an admin takes effect.
   useEffect(() => {
@@ -49,21 +66,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       });
   }, []);
 
-  // Logging out in another tab of this browser removes the shared session: follow it.
+  // Tabs of one browser share the session: logging out in one logs out the others.
   useEffect(() => {
     const onStorage = (event: StorageEvent) => {
       if (event.key === SESSION_KEY && event.newValue === null) {
-        setUser(null);
-        navigate("/login", { replace: true });
+        endSession({ manual: true, message: "You were logged out in another tab." });
       }
     };
     window.addEventListener("storage", onStorage);
     return () => window.removeEventListener("storage", onStorage);
-  }, [navigate]);
+  }, [endSession]);
 
   const login = useCallback(async (username: string, password: string) => {
     const { token, user: loggedIn } = await api.login(username, password);
     saveSession({ token, user: loggedIn });
+    setSessionEnd(null);
     setUser(loggedIn);
   }, []);
 
@@ -73,12 +90,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } catch {
       // Even if the server can't be reached, forget the session locally.
     }
-    clearSession();
-    setUser(null);
-    navigate("/login", { replace: true });
-  }, [navigate]);
+    endSession({ manual: true, message: null });
+  }, [endSession]);
 
-  const value = useMemo(() => ({ user, login, logout }), [user, login, logout]);
+  const value = useMemo(() => ({ user, sessionEnd, login, logout }), [user, sessionEnd, login, logout]);
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 

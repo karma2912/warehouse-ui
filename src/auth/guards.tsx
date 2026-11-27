@@ -5,12 +5,18 @@ import ForbiddenPage from "../pages/ForbiddenPage";
 import { useAuth, type LoginPageState } from "./AuthContext";
 import { hasRole } from "./roles";
 
-/** Only logged-in users get past this; others go to /login and come back afterwards. */
+/**
+ * Only logged-in users get past this. Everyone else goes to /login - the one place
+ * in the app that redirects there. After an expired session (or a deep link) the
+ * user returns to this page after logging in; after a deliberate logout they start
+ * on the map, so the next person doesn't land on the previous user's page.
+ */
 export function RequireAuth({ children }: { children: ReactNode }) {
-  const { user } = useAuth();
+  const { user, sessionEnd } = useAuth();
   const location = useLocation();
   if (!user) {
-    return <Navigate to="/login" replace state={{ from: location.pathname } satisfies LoginPageState} />;
+    const state: LoginPageState | undefined = sessionEnd?.manual ? undefined : { from: location.pathname };
+    return <Navigate to="/login" replace state={state} />;
   }
   return children;
 }

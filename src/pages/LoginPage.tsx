@@ -27,7 +27,7 @@ function loginErrorMessage(error: unknown): string {
 }
 
 export default function LoginPage() {
-  const { user, login } = useAuth();
+  const { user, sessionEnd, login } = useAuth();
   const state = useLocation().state as LoginPageState | null;
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -67,9 +67,9 @@ export default function LoginPage() {
           Sign in with the account your administrator gave you.
         </Typography>
 
-        {state?.message && !error && (
+        {sessionEnd?.message && !error && (
           <Alert severity="info" sx={{ mb: 2 }} data-testid="login-message">
-            {state.message}
+            {sessionEnd.message}
           </Alert>
         )}
         {error && (
