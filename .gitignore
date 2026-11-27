@@ -10,6 +10,7 @@ playwright/.cache/
 # Local environment files (may hold credentials) - keep only the example
 .env*
 !.env.example
+!.env.e2e.example
 
 *.log
 .DS_Store

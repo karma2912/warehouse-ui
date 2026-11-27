@@ -10,8 +10,10 @@
     "start": "vite",
     "build": "npm run typecheck && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.node.json --noEmit",
-    "test": "node -e \"console.error('Playwright tests are not set up yet (added in a later step).'); process.exit(1)\""
+    "typecheck": "tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.node.json --noEmit && tsc -p tsconfig.e2e.json --noEmit",
+    "test": "playwright test",
+    "test:install": "playwright install chromium",
+    "test:report": "playwright show-report"
   },
   "dependencies": {
     "@emotion/react": "11.14.0",
@@ -24,6 +26,7 @@
     "recharts": "3.11.2"
   },
   "devDependencies": {
+    "@playwright/test": "1.65.1",
     "@types/node": "22.20.7",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
