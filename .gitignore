@@ -1,0 +1,15 @@
+node_modules/
+dist/
+
+# Playwright output
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Local environment files (may hold credentials) - keep only the example
+.env*
+!.env.example
+
+*.log
+.DS_Store
