@@ -1,13 +1,18 @@
+import CircularProgress from "@mui/material/CircularProgress";
+import { lazy, Suspense } from "react";
 import { Route, Routes } from "react-router";
 import { RequireAuth, RequireRole } from "./auth/guards";
 import { ADMIN_ROLES, DASHBOARD_ROLES } from "./auth/roles";
 import AppShell from "./components/AppShell";
 import MapPage from "./features/map/MapPage";
 import ShuttlePage from "./features/shuttle/ShuttlePage";
-import DashboardPage from "./features/dashboard/DashboardPage";
+import UsersPage from "./features/users/UsersPage";
 import LoginPage from "./pages/LoginPage";
 import NotFoundPage from "./pages/NotFoundPage";
-import UsersPage from "./features/users/UsersPage";
+
+// The dashboard pulls in the chart library (Recharts, the largest dependency); load it
+// only when an auditor/admin opens the dashboard, so the login page and map start faster.
+const DashboardPage = lazy(() => import("./features/dashboard/DashboardPage"));
 
 export default function App() {
   return (
@@ -26,7 +31,9 @@ export default function App() {
           path="dashboard"
           element={
             <RequireRole roles={DASHBOARD_ROLES}>
-              <DashboardPage />
+              <Suspense fallback={<CircularProgress aria-label="Loading the dashboard" />}>
+                <DashboardPage />
+              </Suspense>
             </RequireRole>
           }
         />
