@@ -81,11 +81,11 @@ export default function AppShell() {
             />
           </Box>
           {isDesktop ? (
-            <Button color="inherit" startIcon={<LogoutIcon />} onClick={logout} data-testid="logout-button">
+            <Button color="inherit" startIcon={<LogoutIcon />} onClick={() => logout()} data-testid="logout-button">
               Log out
             </Button>
           ) : (
-            <IconButton color="inherit" aria-label="Log out" onClick={logout} data-testid="logout-button">
+            <IconButton color="inherit" aria-label="Log out" onClick={() => logout()} data-testid="logout-button">
               <LogoutIcon />
             </IconButton>
           )}

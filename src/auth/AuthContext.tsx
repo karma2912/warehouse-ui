@@ -14,7 +14,8 @@ interface AuthValue {
   user: User | null;
   sessionEnd: SessionEnd | null;
   login: (username: string, password: string) => Promise<void>;
-  logout: () => Promise<void>;
+  /** `message` is shown on the login page afterwards. */
+  logout: (message?: string) => Promise<void>;
 }
 
 const AuthContext = createContext<AuthValue | null>(null);
@@ -45,7 +46,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       endSession({
         manual: false,
         message:
-          error.code === "account_disabled" ? error.message : "Your session has expired. Please log in again.",
+          error.code === "token_expired"
+            ? "Your session has expired. Please log in again."
+            : error.code === "account_disabled"
+              ? error.message
+              : // token deleted: logged out elsewhere, access removed or password reset by an admin
+                "Your session has ended. Please log in again.",
       }),
     );
     return () => setUnauthorizedHandler(null);
@@ -84,13 +90,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(loggedIn);
   }, []);
 
-  const logout = useCallback(async () => {
+  const logout = useCallback(async (message?: string) => {
     try {
       await api.logout();
     } catch {
-      // Even if the server can't be reached, forget the session locally.
+      // Even if the server can't be reached (or the token is already gone), forget it locally.
     }
-    endSession({ manual: true, message: null });
+    endSession({ manual: true, message: message ?? null });
   }, [endSession]);
 
   const value = useMemo(() => ({ user, sessionEnd, login, logout }), [user, sessionEnd, login, logout]);

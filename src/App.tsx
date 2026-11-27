@@ -7,7 +7,7 @@ import ShuttlePage from "./features/shuttle/ShuttlePage";
 import DashboardPage from "./features/dashboard/DashboardPage";
 import LoginPage from "./pages/LoginPage";
 import NotFoundPage from "./pages/NotFoundPage";
-import UsersPage from "./pages/UsersPage";
+import UsersPage from "./features/users/UsersPage";
 
 export default function App() {
   return (
