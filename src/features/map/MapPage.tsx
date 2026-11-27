@@ -13,10 +13,12 @@ import { useNotify } from "../../components/Notifier";
 import { formatClock } from "../../format";
 import LoadPalletDialog from "./LoadPalletDialog";
 import MapLegend from "./MapLegend";
-import PalletDetailsPanel from "./PalletDetailsPanel";
+import PalletDetailsPanel from "../../components/PalletDetailsPanel";
 import UnloadConfirmDialog, { type UnloadTarget } from "./UnloadConfirmDialog";
 import WarehouseMap from "./WarehouseMap";
-import { useLocations } from "./useLocations";
+import { getLocations } from "../../api/endpoints";
+import { MAP_POLL_INTERVAL_MS } from "../../config";
+import { usePolling } from "../../hooks/usePolling";
 
 interface Selection {
   code: string;
@@ -27,7 +29,8 @@ export default function MapPage() {
   const user = useCurrentUser();
   const canOperate = canOperateStock(user);
   const notify = useNotify();
-  const { locations, error, lastUpdated, refresh } = useLocations();
+  // Poll the map every 3 s (brief: other sessions' changes visible within 5 s).
+  const { data: locations, error, lastUpdated, refresh } = usePolling(getLocations, MAP_POLL_INTERVAL_MS);
   const [selection, setSelection] = useState<Selection | null>(null);
   const [loadDialog, setLoadDialog] = useState<{ open: boolean; location: string | null }>({
     open: false,

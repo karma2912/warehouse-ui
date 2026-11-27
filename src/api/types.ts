@@ -73,3 +73,38 @@ export interface LoadRequest {
   quantity: number;
   location: string;
 }
+
+// --- Dashboard (GET /api/dashboard/) ---
+
+export interface DashboardPallet extends Pallet {
+  days_in_stock: number; // calendar days in the API's time zone; loaded today = 0
+}
+
+export interface HistoryPoint {
+  date: string; // "YYYY-MM-DD", oldest first; the last one is today
+  occupied: number;
+  free: number;
+}
+
+export interface Dashboard {
+  totals: { storage_locations: number; occupied: number; free: number };
+  history: HistoryPoint[];
+  pallets_in_stock: DashboardPallet[];
+  recent_movements: Movement[];
+  definition: string;
+  generated_at: string;
+}
+
+// --- User administration (/api/users/) ---
+
+export interface AdminUser extends User {
+  is_active: boolean; // false = access removed (users are never deleted)
+  date_joined: string;
+  last_login: string | null;
+}
+
+export interface CreateUserRequest {
+  username: string;
+  password: string;
+  role: Role;
+}

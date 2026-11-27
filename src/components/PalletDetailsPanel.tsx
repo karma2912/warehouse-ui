@@ -13,10 +13,10 @@ import Typography from "@mui/material/Typography";
 import useMediaQuery from "@mui/material/useMediaQuery";
 import { useTheme } from "@mui/material/styles";
 import { useEffect, useState } from "react";
-import { errorMessage } from "../../api/client";
-import { getPallet } from "../../api/endpoints";
-import type { Pallet, PalletDetail, WarehouseLocation } from "../../api/types";
-import { formatDateTime } from "../../format";
+import { errorMessage } from "../api/client";
+import { getPallet } from "../api/endpoints";
+import type { Pallet, PalletDetail, WarehouseLocation } from "../api/types";
+import { formatDateTime } from "../format";
 
 interface Props {
   /** The selected cell as it is now (from the latest poll). */

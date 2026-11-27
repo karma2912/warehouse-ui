@@ -4,7 +4,7 @@ import { ADMIN_ROLES, DASHBOARD_ROLES } from "./auth/roles";
 import AppShell from "./components/AppShell";
 import MapPage from "./features/map/MapPage";
 import ShuttlePage from "./features/shuttle/ShuttlePage";
-import DashboardPage from "./pages/DashboardPage";
+import DashboardPage from "./features/dashboard/DashboardPage";
 import LoginPage from "./pages/LoginPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import UsersPage from "./pages/UsersPage";

@@ -1,28 +1,29 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ApiError, errorMessage } from "../../api/client";
-import { getLocations } from "../../api/endpoints";
-import type { WarehouseLocation } from "../../api/types";
-import { MAP_POLL_INTERVAL_MS } from "../../config";
+import { ApiError, errorMessage } from "../api/client";
 
-export interface LocationsState {
-  locations: WarehouseLocation[] | null; // last good data (kept when a refresh fails)
+export interface PollingState<T> {
+  data: T | null; // last good data (kept when a refresh fails)
   error: ApiError | null; // error of the latest attempt, null once a refresh succeeds
   lastUpdated: Date | null;
   refresh: () => Promise<void>;
 }
 
 /**
- * Keeps the warehouse map up to date by polling GET /api/locations/.
+ * Loads data with `fetcher` and, if `intervalMs` is set, keeps it fresh.
+ * Used by the map (3 s), the dashboard and the shuttle page (10 s), and the
+ * user list (no interval: loads once, refreshed after changes).
  *
  * - Requests never overlap. If a refresh is asked for while one is running (e.g.
- *   right after the user's own load), it runs again as soon as that one finishes,
- *   so the map can't show a response that started before the operation.
+ *   right after the user's own change), it runs again as soon as that one
+ *   finishes, so the screen can't end on a response that started before the change.
  * - The next poll is scheduled only after the previous one finished (setTimeout,
- *   not setInterval), every `intervalMs` while the tab is visible.
+ *   not setInterval), while the tab is visible.
  * - Hidden tab: polling pauses. Visible again: refresh immediately, then resume.
+ *
+ * `fetcher` must be a stable function (e.g. one from api/endpoints.ts).
  */
-export function useLocations(intervalMs = MAP_POLL_INTERVAL_MS): LocationsState {
-  const [locations, setLocations] = useState<WarehouseLocation[] | null>(null);
+export function usePolling<T>(fetcher: () => Promise<T>, intervalMs: number | null): PollingState<T> {
+  const [data, setData] = useState<T | null>(null);
   const [error, setError] = useState<ApiError | null>(null);
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
   const inFlight = useRef(false);
@@ -38,7 +39,7 @@ export function useLocations(intervalMs = MAP_POLL_INTERVAL_MS): LocationsState 
       do {
         runAgain.current = false;
         try {
-          setLocations(await getLocations());
+          setData(await fetcher());
           setLastUpdated(new Date());
           setError(null);
         } catch (err) {
@@ -48,9 +49,13 @@ export function useLocations(intervalMs = MAP_POLL_INTERVAL_MS): LocationsState 
     } finally {
       inFlight.current = false;
     }
-  }, []);
+  }, [fetcher]);
 
   useEffect(() => {
+    if (intervalMs === null) {
+      void refresh(); // load once
+      return;
+    }
     let stopped = false;
     let timer: ReturnType<typeof setTimeout> | undefined;
 
@@ -76,5 +81,5 @@ export function useLocations(intervalMs = MAP_POLL_INTERVAL_MS): LocationsState 
     };
   }, [refresh, intervalMs]);
 
-  return { locations, error, lastUpdated, refresh };
+  return { data, error, lastUpdated, refresh };
 }

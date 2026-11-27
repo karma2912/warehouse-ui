@@ -1,10 +1,14 @@
 // One small function per API endpoint used by the UI.
 import { apiRequest } from "./client";
 import type {
+  AdminUser,
+  CreateUserRequest,
+  Dashboard,
   LoadRequest,
   LoginResponse,
   OperationResult,
   PalletDetail,
+  Role,
   Shuttle,
   User,
   WarehouseLocation,
@@ -39,3 +43,20 @@ export const unloadPallet = (location: string, palletId: number) =>
   });
 
 export const getShuttle = () => apiRequest<Shuttle>("/api/shuttle/");
+
+/** Fire-and-forget request that wakes a sleeping free-tier API while the user types. */
+export const wakeUpServer = () =>
+  apiRequest<unknown>("/health/", { auth: false, timeoutMs: 70_000 }).catch(() => undefined);
+
+export const getDashboard = () => apiRequest<Dashboard>("/api/dashboard/");
+
+export const getUsers = () => apiRequest<AdminUser[]>("/api/users/");
+
+export const createUser = (body: CreateUserRequest) =>
+  apiRequest<AdminUser>("/api/users/", { method: "POST", body });
+
+export const updateUser = (id: number, changes: { role?: Role; is_active?: boolean }) =>
+  apiRequest<AdminUser>(`/api/users/${id}/`, { method: "PATCH", body: changes });
+
+export const setUserPassword = (id: number, password: string) =>
+  apiRequest<void>(`/api/users/${id}/set-password/`, { method: "POST", body: { password } });

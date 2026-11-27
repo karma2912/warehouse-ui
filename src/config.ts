@@ -7,3 +7,6 @@ export const API_BASE_URL: string = __API_BASE_URL__;
 
 /** How often the warehouse map asks the API for changes (brief: within 5 seconds). */
 export const MAP_POLL_INTERVAL_MS = 3000;
+
+/** Dashboard and shuttle page refresh interval. */
+export const SLOW_POLL_INTERVAL_MS = 10_000;
