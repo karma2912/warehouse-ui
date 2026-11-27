@@ -74,10 +74,10 @@ export default function PalletDetailsPanel(props: Props) {
   const { location, selectedPalletId, canOperate, onClose, onShowCurrent, onLoadHere, onUnload } = props;
   const theme = useTheme();
   const isDesktop = useMediaQuery(theme.breakpoints.up("md"));
-  const { details, error } = usePalletDetails(selectedPalletId);
-
   const currentPallet = location?.pallet ?? null;
   const isStale = selectedPalletId !== null && currentPallet?.id !== selectedPalletId;
+  // Stale: load the old pallet (for its number in the notice); otherwise the one shown.
+  const { details, error } = usePalletDetails(isStale ? selectedPalletId : (currentPallet?.id ?? null));
 
   return (
     <Drawer

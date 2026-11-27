@@ -1,14 +1,20 @@
+import AddBoxIcon from "@mui/icons-material/AddBox";
 import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
 import CircularProgress from "@mui/material/CircularProgress";
 import Paper from "@mui/material/Paper";
 import Typography from "@mui/material/Typography";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import type { OperationResult } from "../../api/types";
 import { useCurrentUser } from "../../auth/AuthContext";
 import { canOperateStock } from "../../auth/roles";
+import { useNotify } from "../../components/Notifier";
 import { formatClock } from "../../format";
+import LoadPalletDialog from "./LoadPalletDialog";
 import MapLegend from "./MapLegend";
 import PalletDetailsPanel from "./PalletDetailsPanel";
+import UnloadConfirmDialog, { type UnloadTarget } from "./UnloadConfirmDialog";
 import WarehouseMap from "./WarehouseMap";
 import { useLocations } from "./useLocations";
 
@@ -20,8 +26,17 @@ interface Selection {
 export default function MapPage() {
   const user = useCurrentUser();
   const canOperate = canOperateStock(user);
-  const { locations, error, lastUpdated } = useLocations();
+  const notify = useNotify();
+  const { locations, error, lastUpdated, refresh } = useLocations();
   const [selection, setSelection] = useState<Selection | null>(null);
+  const [loadDialog, setLoadDialog] = useState<{ open: boolean; location: string | null }>({
+    open: false,
+    location: null,
+  });
+  const [unloadTarget, setUnloadTarget] = useState<UnloadTarget | null>(null);
+  const [highlightCode, setHighlightCode] = useState<string | null>(null);
+  const highlightTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(highlightTimer.current), []);
 
   if (!locations) {
     // First load: nothing to show yet. Polling keeps retrying in the background.
@@ -38,11 +53,35 @@ export default function MapPage() {
 
   const storage = locations.filter((location) => !location.is_transfer_point);
   const occupied = storage.filter((location) => location.state === "occupied").length;
+  const freeCodes = storage.filter((location) => location.state === "free").map((location) => location.code);
   const selected = selection ? locations.find((location) => location.code === selection.code) : undefined;
 
   function select(code: string) {
     const location = locations?.find((item) => item.code === code);
     setSelection({ code, palletId: location?.pallet?.id ?? null });
+  }
+
+  /** Briefly pulse the cell the user just changed. */
+  function flash(code: string) {
+    clearTimeout(highlightTimer.current);
+    setHighlightCode(code);
+    highlightTimer.current = setTimeout(() => setHighlightCode(null), 2600);
+  }
+
+  function handleLoaded({ pallet, location }: OperationResult) {
+    setLoadDialog({ open: false, location: null });
+    setSelection(null);
+    notify(`Pallet ${pallet.pallet_number} loaded to ${location.code}`);
+    void refresh();
+    flash(location.code);
+  }
+
+  function handleUnloaded({ pallet, location }: OperationResult) {
+    setUnloadTarget(null);
+    setSelection(null);
+    notify(`Pallet ${pallet.pallet_number} unloaded from ${location.code} — returned to A1 and left stock`);
+    void refresh();
+    flash(location.code);
   }
 
   return (
@@ -51,6 +90,17 @@ export default function MapPage() {
         <Typography variant="h5" component="h1" sx={{ flexGrow: 1 }}>
           Warehouse map
         </Typography>
+        {canOperate && (
+          <Button
+            variant="contained"
+            startIcon={<AddBoxIcon />}
+            onClick={() => setLoadDialog({ open: true, location: null })}
+            disabled={freeCodes.length === 0}
+            data-testid="load-button"
+          >
+            Load pallet
+          </Button>
+        )}
       </Box>
 
       {error && (
@@ -63,7 +113,7 @@ export default function MapPage() {
         <WarehouseMap
           locations={locations}
           selectedCode={selection?.code ?? null}
-          highlightCode={null}
+          highlightCode={highlightCode}
           onSelect={select}
         />
 
@@ -91,7 +141,28 @@ export default function MapPage() {
         canOperate={canOperate}
         onClose={() => setSelection(null)}
         onShowCurrent={() => selection && select(selection.code)}
+        onLoadHere={(code) => setLoadDialog({ open: true, location: code })}
+        onUnload={(code, pallet) => setUnloadTarget({ code, pallet })}
       />
+
+      {canOperate && (
+        <>
+          <LoadPalletDialog
+            open={loadDialog.open}
+            initialLocation={loadDialog.location}
+            freeCodes={freeCodes}
+            onClose={() => setLoadDialog({ open: false, location: null })}
+            onLoaded={handleLoaded}
+            onConflict={() => void refresh()}
+          />
+          <UnloadConfirmDialog
+            target={unloadTarget}
+            onClose={() => setUnloadTarget(null)}
+            onUnloaded={handleUnloaded}
+            onConflict={() => void refresh()}
+          />
+        </>
+      )}
     </Box>
   );
 }
