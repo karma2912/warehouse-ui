@@ -99,6 +99,4 @@ review, by tests, or by checking the running app:
   test was run on SQLite only.
 - The **hosted** demo is checked by hand, not by the Playwright suite. Free-tier sleep
   means the first request after idle can take 30–60 s.
-- All code was AI-written and reviewed by me. I have tried to understand every part, but
-  reviewing is not the same as writing each line, and subtle issues may remain in parts
-  that no test exercises.
+- All code was AI-written and but reviewed by me with the test cases and its results.
