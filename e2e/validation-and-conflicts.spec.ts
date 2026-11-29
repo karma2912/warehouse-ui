@@ -141,6 +141,49 @@ test("if the screen already knows the cell was taken, the client blocks the subm
   expect(await api.admin.palletsByNumber(mine.pallet_number)).toHaveLength(0);
 });
 
+test("another session swaps the pallet while the unload confirm is open: nothing unloaded, map refreshed", async ({
+  page,
+  api,
+  cleanup,
+}) => {
+  const location = await api.technician.freeCell();
+  const original = { ...newPallet(), location };
+  const replacement = { ...newPallet(), location };
+  cleanup.pallet(original.pallet_number);
+  cleanup.pallet(replacement.pallet_number);
+  const loaded = await api.technician.loadPallet(original);
+
+  await loginViaUi(page, account("technician"));
+  await expectOccupied(page, location, original.pallet_number);
+  await cell(page, location).click();
+  await expect(page.getByTestId("detail-pallet-number")).toHaveText(original.pallet_number);
+  await page.getByTestId("details-unload").click();
+  await expect(page.getByTestId("unload-dialog")).toContainText(`Unload pallet ${original.pallet_number}`);
+
+  // The "other session": unloads the pallet and puts a different one in the same cell.
+  await api.admin.unloadPallet(location, loaded.pallet.id);
+  await api.admin.loadPallet(replacement);
+
+  const response = page.waitForResponse((r) => r.url().endsWith("/api/operations/unload/"));
+  await page.getByTestId("unload-confirm").click();
+  expect((await response).status()).toBe(409);
+
+  // A clear explanation instead of a raw error, and no way to retry the stale action.
+  await expect(page.getByTestId("unload-error")).toHaveText(
+    `Location ${location} now holds a different pallet (${replacement.pallet_number}). ` +
+      "Refresh and try again. The map has been refreshed.",
+  );
+  await expect(page.getByTestId("unload-confirm")).toHaveCount(0);
+  await page.getByTestId("unload-cancel").click();
+  await expect(page.getByTestId("unload-dialog")).toBeHidden();
+  await expectOccupied(page, location, replacement.pallet_number);
+
+  // Backend: the replacement pallet was not touched.
+  const cellNow = await api.admin.location(location);
+  expect(cellNow.pallet?.pallet_number).toBe(replacement.pallet_number);
+  expect((await api.admin.inStockPallet(replacement.pallet_number))?.location).toBe(location);
+});
+
 test("a pallet number that is already in stock is rejected with a clear message", async ({ page, api, cleanup }) => {
   const [first, second] = await api.technician.freeCells(2);
   const existing = { ...newPallet(), location: first };
