@@ -2,15 +2,15 @@
   "config": {
     "argv": [
       "C:\\Program Files\\nodejs\\node.exe",
-      "<eval-dir>\\ui\\node_modules\\@playwright\\test\\cli.js",
+      "<ui-checkout>\\node_modules\\@playwright\\test\\cli.js",
       "test"
     ],
-    "configFile": "<eval-dir>\\ui\\playwright.config.ts",
+    "configFile": "<ui-checkout>\\playwright.config.ts",
     "rootDir": "<ui-checkout>/e2e",
     "failOnFlakyTests": false,
     "forbidOnly": false,
     "fullyParallel": false,
-    "globalSetup": "<eval-dir>\\ui\\e2e\\global-setup.ts",
+    "globalSetup": "<ui-checkout>\\e2e\\global-setup.ts",
     "globalTeardown": null,
     "globalTimeout": 0,
     "grep": {},
@@ -42,20 +42,20 @@
       {
         "grep": {},
         "grepInvert": null,
-        "outputDir": "<eval-dir>\\ui\\test-results",
+        "outputDir": "<ui-checkout>\\test-results",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
           "actualWorkers": 1
         },
         "name": "chromium",
-        "testDir": "<eval-dir>\\ui\\e2e",
-        "snapshotDir": "<eval-dir>\\ui\\e2e",
+        "testDir": "<ui-checkout>\\e2e",
+        "snapshotDir": "<ui-checkout>\\e2e",
         "testIgnore": [],
         "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
         "timeout": 60000,
         "use": {
-          "baseURL": "http://127.0.0.1:5199",
+          "baseURL": "http://127.0.0.1:5173",
           "actionTimeout": 15000,
           "navigationTimeout": 30000,
           "trace": "retain-on-failure",
@@ -88,7 +88,7 @@
       [
         "json",
         {
-          "outputFile": "<eval-dir>/run2.json"
+          "outputFile": "<eval-dir>\\run2.json"
         }
       ],
       [
@@ -134,12 +134,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1365,
+                  "duration": 1399,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-27T23:00:02.477Z",
+                  "startTime": "2026-11-29T07:51:13.790Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -168,12 +168,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1371,
+                  "duration": 1368,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-27T23:00:03.939Z",
+                  "startTime": "2026-11-29T07:51:15.285Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -202,12 +202,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1352,
+                  "duration": 1344,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-27T23:00:05.322Z",
+                  "startTime": "2026-11-29T07:51:16.663Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -236,12 +236,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1379,
+                  "duration": 1288,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-27T23:00:06.686Z",
+                  "startTime": "2026-11-29T07:51:18.016Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -270,12 +270,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1792,
+                  "duration": 1612,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-27T23:00:08.075Z",
+                  "startTime": "2026-11-29T07:51:19.313Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -304,12 +304,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2152,
+                  "duration": 1924,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-27T23:00:09.881Z",
+                  "startTime": "2026-11-29T07:51:20.934Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -346,7 +346,7 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2810,
+                  "duration": 2679,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
@@ -354,18 +354,18 @@
                   "steps": [
                     {
                       "title": "history table: 7 days, oldest first, same values as the API",
-                      "duration": 224
+                      "duration": 202
                     },
                     {
                       "title": "chart and explanation",
-                      "duration": 58
+                      "duration": 40
                     },
                     {
                       "title": "the map shows the same occupancy",
-                      "duration": 210
+                      "duration": 173
                     }
                   ],
-                  "startTime": "2026-11-27T23:00:12.063Z",
+                  "startTime": "2026-11-29T07:51:22.886Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -394,7 +394,7 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2961,
+                  "duration": 2885,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
@@ -402,14 +402,14 @@
                   "steps": [
                     {
                       "title": "pallets in stock: listed, searchable, details without stock actions",
-                      "duration": 546
+                      "duration": 536
                     },
                     {
                       "title": "recent movements: newest first",
-                      "duration": 29
+                      "duration": 31
                     }
                   ],
-                  "startTime": "2026-11-27T23:00:16.612Z",
+                  "startTime": "2026-11-29T07:51:26.981Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -446,12 +446,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 9323,
+                  "duration": 9051,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-27T23:00:19.596Z",
+                  "startTime": "2026-11-29T07:51:29.889Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -488,7 +488,7 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 7352,
+                  "duration": 7246,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
@@ -496,26 +496,26 @@
                   "steps": [
                     {
                       "title": "load",
-                      "duration": 622
+                      "duration": 645
                     },
                     {
                       "title": "backend has the pallet in that cell",
-                      "duration": 11
+                      "duration": 9
                     },
                     {
                       "title": "details panel shows the stored pallet and its load movement",
-                      "duration": 4273
+                      "duration": 4359
                     },
                     {
                       "title": "unload",
-                      "duration": 962
+                      "duration": 856
                     },
                     {
                       "title": "backend: pallet left stock and both movements are recorded",
-                      "duration": 34
+                      "duration": 20
                     }
                   ],
-                  "startTime": "2026-11-27T23:00:28.964Z",
+                  "startTime": "2026-11-29T07:51:38.963Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -544,12 +544,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1592,
+                  "duration": 1549,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-27T23:00:36.332Z",
+                  "startTime": "2026-11-29T07:51:46.218Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -586,12 +586,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2429,
+                  "duration": 2298,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-27T23:00:37.956Z",
+                  "startTime": "2026-11-29T07:51:47.786Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -620,12 +620,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3199,
+                  "duration": 2916,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-27T23:00:40.400Z",
+                  "startTime": "2026-11-29T07:51:50.096Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -662,7 +662,7 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2746,
+                  "duration": 2649,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
@@ -670,18 +670,18 @@
                   "steps": [
                     {
                       "title": "UI: no stock controls",
-                      "duration": 1053
+                      "duration": 1072
                     },
                     {
                       "title": "UI: user administration is forbidden",
-                      "duration": 197
+                      "duration": 186
                     },
                     {
                       "title": "API: auditor load / unload / user admin are 403 and change nothing",
-                      "duration": 77
+                      "duration": 59
                     }
                   ],
-                  "startTime": "2026-11-27T23:00:43.627Z",
+                  "startTime": "2026-11-29T07:51:53.034Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -710,12 +710,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1670,
+                  "duration": 1641,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-27T23:00:46.382Z",
+                  "startTime": "2026-11-29T07:51:55.690Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -744,12 +744,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 16,
+                  "duration": 15,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-27T23:00:48.063Z",
+                  "startTime": "2026-11-29T07:51:57.339Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -786,12 +786,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1440,
+                  "duration": 1474,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-27T23:00:48.108Z",
+                  "startTime": "2026-11-29T07:51:57.387Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -820,12 +820,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1456,
+                  "duration": 1388,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-27T23:00:49.560Z",
+                  "startTime": "2026-11-29T07:51:58.871Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -854,12 +854,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1472,
+                  "duration": 1439,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-27T23:00:51.028Z",
+                  "startTime": "2026-11-29T07:52:00.267Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -896,7 +896,7 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 17630,
+                  "duration": 17662,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
@@ -904,30 +904,30 @@
                   "steps": [
                     {
                       "title": "create the user",
-                      "duration": 1148
+                      "duration": 1129
                     },
                     {
                       "title": "the new user can log in and operate stock",
-                      "duration": 1230
+                      "duration": 1242
                     },
                     {
                       "title": "removing access ends their open session and blocks login",
-                      "duration": 5685
+                      "duration": 5636
                     },
                     {
                       "title": "restoring access lets them log in again",
-                      "duration": 1227
+                      "duration": 1308
                     },
                     {
                       "title": "resetting the password ends their session; only the new password works",
-                      "duration": 5126
+                      "duration": 5232
                     },
                     {
                       "title": "finally remove access again (users are never deleted)",
-                      "duration": 1449
+                      "duration": 1328
                     }
                   ],
-                  "startTime": "2026-11-27T23:00:52.521Z",
+                  "startTime": "2026-11-29T07:52:01.723Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -956,12 +956,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1842,
+                  "duration": 1756,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-27T23:01:10.165Z",
+                  "startTime": "2026-11-29T07:52:19.397Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -998,12 +998,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2746,
+                  "duration": 2695,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-27T23:01:12.030Z",
+                  "startTime": "2026-11-29T07:52:21.182Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1032,12 +1032,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4731,
+                  "duration": 4482,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-27T23:01:14.785Z",
+                  "startTime": "2026-11-29T07:52:23.888Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1066,12 +1066,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4669,
+                  "duration": 4655,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-27T23:01:19.525Z",
+                  "startTime": "2026-11-29T07:52:28.381Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1082,6 +1082,40 @@
           "id": "787b9dde9c2fc02a097c-42b060c1f29dbfed09c4",
           "file": "validation-and-conflicts.spec.ts",
           "line": 121,
+          "column": 1
+        },
+        {
+          "title": "another session swaps the pallet while the unload confirm is open: nothing unloaded, map refreshed",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2393,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T07:52:33.046Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "787b9dde9c2fc02a097c-99abc0ba5fb982055215",
+          "file": "validation-and-conflicts.spec.ts",
+          "line": 144,
           "column": 1
         },
         {
@@ -1100,12 +1134,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1843,
+                  "duration": 2082,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-27T23:01:24.204Z",
+                  "startTime": "2026-11-29T07:52:35.448Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1115,7 +1149,7 @@
           ],
           "id": "787b9dde9c2fc02a097c-567092d350ebcf4a7767",
           "file": "validation-and-conflicts.spec.ts",
-          "line": 144,
+          "line": 187,
           "column": 1
         }
       ]
@@ -1123,9 +1157,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-27T23:00:00.180Z",
-    "duration": 86195.992,
-    "expected": 25,
+    "startTime": "2026-11-29T07:51:11.696Z",
+    "duration": 86220.379,
+    "expected": 26,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0
